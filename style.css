@@ -443,3 +443,36 @@ footer {
 .dark-mode footer {
     background-color: #0f3460;
 }
+
+.dark-mode .about {
+    background-color: #1a1a2e;
+}
+
+.dark-mode .section-title,
+.dark-mode .feature-card h3,
+.dark-mode .about-text h2 {
+    color: #e6e6e6;
+}
+
+.dark-mode .form-control {
+    background-color: #1a1a2e;
+    color: #e6e6e6;
+    border-color: #53627a;
+}
+
+.dark-mode .form-control::placeholder {
+    color: #b8c2d1;
+}
+
+.dark-mode .btn {
+    background-color: #236b9f;
+}
+
+.dark-mode .btn:hover {
+    background-color: #1b5682;
+}
+
+.dark-mode .footer-column h3,
+.dark-mode .footer-column ul li a:hover {
+    color: #76c4f4;
+}
