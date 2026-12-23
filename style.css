@@ -170,9 +170,8 @@ nav ul li a:hover {
 /* CONTACT BUTTONS */
 .floating-contact {
     position: fixed;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
+    right: 16px;
+    bottom: 16px;
     display: flex;
     flex-direction: column;
     gap: 7px;
