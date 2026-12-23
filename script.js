@@ -1,127 +1,217 @@
 
+/* ==============================
+   Navbar Scroll Hide / Show
+============================== */
+
+const mainHeader = document.getElementById('mainHeader');
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.getElementById('navMenu');
-const header = document.getElementById('mainHeader');
 
-// Mobile menu toggle
-menuToggle.addEventListener('click', function () {
-    navMenu.classList.toggle('active');
-});
+let lastScrollPosition = window.scrollY;
+let scrollTicking = false;
 
-// Close mobile menu after clicking a navigation link
-const navLinks = document.querySelectorAll('nav ul li a');
-
-navLinks.forEach(link => {
-    link.addEventListener('click', function () {
-        navMenu.classList.remove('active');
-    });
-});
-
-// Navbar hide/show on scroll
-let lastScrollY = window.scrollY;
-let ticking = false;
-
-const scrollThreshold = 10;
-const topOffset = 10;
+const scrollThreshold = 8;
+const topThreshold = 10;
 
 function updateNavbar() {
-    const currentScrollY = window.scrollY;
-    const scrollDifference = currentScrollY - lastScrollY;
 
-    // Always show navbar at the top
-    if (currentScrollY <= topOffset) {
-        header.classList.remove('navbar-hidden');
-        header.classList.add('navbar-visible');
-    }
+    const currentScrollPosition = window.scrollY;
+    const scrollDifference = currentScrollPosition - lastScrollPosition;
 
-    // Ignore very small scroll movements
-    else if (Math.abs(scrollDifference) >= scrollThreshold) {
+    // Always show navbar at the top of the page
+    if (currentScrollPosition <= topThreshold) {
 
-        // Scrolling down: show navbar
+        mainHeader.classList.remove('header-hidden');
+        mainHeader.classList.add('header-visible');
+
+    } else if (Math.abs(scrollDifference) >= scrollThreshold) {
+
+        // Scroll DOWN: Show navbar
         if (scrollDifference > 0) {
-            header.classList.remove('navbar-hidden');
-            header.classList.add('navbar-visible');
+
+            mainHeader.classList.remove('header-hidden');
+            mainHeader.classList.add('header-visible');
+
         }
 
-        // Scrolling up: hide navbar
+        // Scroll UP: Hide navbar
         else {
-            header.classList.remove('navbar-visible');
-            header.classList.add('navbar-hidden');
+
+            mainHeader.classList.remove('header-visible');
+            mainHeader.classList.add('header-hidden');
+
+            // Close mobile menu when navbar hides
+            navMenu.classList.remove('active');
+
+            menuToggle.setAttribute('aria-expanded', 'false');
         }
     }
 
-    lastScrollY = currentScrollY;
-    ticking = false;
+    lastScrollPosition = currentScrollPosition;
+    scrollTicking = false;
 }
 
 window.addEventListener('scroll', function () {
-    if (!ticking) {
+
+    if (!scrollTicking) {
+
         window.requestAnimationFrame(updateNavbar);
-        ticking = true;
+
+        scrollTicking = true;
     }
+
 }, { passive: true });
 
-// Contact form
+
+/* ==============================
+   Mobile Navigation Toggle
+============================== */
+
+menuToggle.addEventListener('click', function () {
+
+    const isActive = navMenu.classList.toggle('active');
+
+    menuToggle.setAttribute('aria-expanded', String(isActive));
+
+    // Ensure navbar is visible when opening menu
+    mainHeader.classList.remove('header-hidden');
+    mainHeader.classList.add('header-visible');
+
+});
+
+
+/* ==============================
+   Navigation Link Handling
+============================== */
+
+const navLinks = document.querySelectorAll('nav ul li a');
+
+navLinks.forEach(link => {
+
+    link.addEventListener('click', function () {
+
+        navMenu.classList.remove('active');
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+        mainHeader.classList.remove('header-hidden');
+        mainHeader.classList.add('header-visible');
+
+    });
+
+});
+
+
+/* ==============================
+   Contact Form
+============================== */
+
 const contactForm = document.getElementById('contactForm');
 
 contactForm.addEventListener('submit', function (e) {
+
     e.preventDefault();
 
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    if (!name || !email || !message) {
+
         alert('Please fill in all fields.');
+
         return;
     }
 
     alert('Thank you for your message! We will get back to you soon.');
+
     contactForm.reset();
+
 });
 
-// Dark mode toggle
+
+/* ==============================
+   Dark Mode Toggle
+============================== */
+
 const themeToggle = document.getElementById('themeToggle');
 
 themeToggle.addEventListener('click', function () {
+
     document.body.classList.toggle('dark-mode');
 
     if (document.body.classList.contains('dark-mode')) {
+
         themeToggle.textContent = 'Light Mode';
+
     } else {
+
         themeToggle.textContent = 'Dark Mode';
+
     }
+
 });
 
-// Smooth scrolling for anchor links
+
+/* ==============================
+   Smooth Scrolling
+============================== */
+
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
     anchor.addEventListener('click', function (e) {
+
         const targetId = this.getAttribute('href');
 
-        if (targetId === '#') return;
+        if (!targetId || targetId === '#') {
+            return;
+        }
 
         const targetElement = document.querySelector(targetId);
 
         if (targetElement) {
+
             e.preventDefault();
 
-            // Show navbar when navigating to a section
-            header.classList.remove('navbar-hidden');
-            header.classList.add('navbar-visible');
+            // Make navbar visible before navigation
+            mainHeader.classList.remove('header-hidden');
+            mainHeader.classList.add('header-visible');
+
+            const headerHeight = mainHeader.offsetHeight;
+
+            const targetPosition =
+                targetElement.getBoundingClientRect().top +
+                window.scrollY -
+                headerHeight;
 
             window.scrollTo({
-                top: targetElement.offsetTop - header.offsetHeight,
+
+                top: targetPosition,
+
                 behavior: 'smooth'
+
             });
+
         }
+
     });
+
 });
 
-// Update copyright year
+
+/* ==============================
+   Dynamic Copyright Year
+============================== */
+
 const currentYear = new Date().getFullYear();
+
 const copyrightElement = document.querySelector('.copyright p');
 
 if (copyrightElement) {
+
+    const currentText = copyrightElement.textContent;
+
     copyrightElement.textContent =
-        copyrightElement.textContent.replace('2023', currentYear);
+        currentText.replace('2023', currentYear.toString());
+
 }
