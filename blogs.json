@@ -1,0 +1,83 @@
+[
+  {
+    "id": "web-development",
+    "title": "Building Faster, More Useful Websites",
+    "author": "TechSolutions Editorial",
+    "date": "2026-12-23",
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+    "imageAlt": "Laptop displaying web development code",
+    "introduction": "A useful website starts with a clear understanding of what visitors need to do. Thoughtful design and careful engineering can make every page easier to use and quicker to load on everyday devices.",
+    "sections": [
+      {
+        "heading": "Start with the visitor",
+        "paragraphs": [
+          "Identify the most important tasks on each page before choosing a framework. A service website might help visitors compare offerings and find a contact form. Sketch that journey, then give the most important actions clear labels and predictable locations.",
+          "Build with semantic HTML so headings, links and form controls have meaningful structure. Test the page with a keyboard and at narrow widths to catch navigation problems early."
+        ]
+      },
+      {
+        "heading": "Measure and improve performance",
+        "paragraphs": [
+          "Large images and unnecessary scripts can delay the first useful view. Resize images for their display sizes, provide alternatives for different screens and load below-the-fold images when needed.",
+          "Measure a representative page on a slower connection. Change one thing at a time and compare results, then repeat the test on a real device when possible."
+        ]
+      }
+    ],
+    "summary": "Clear navigation, semantic markup and measured performance improvements help people use a website comfortably.",
+    "conclusion": "Start with one important visitor task and test it from beginning to end. Use what you learn to guide the next improvement."
+  },
+  {
+    "id": "mobile-apps",
+    "title": "Choosing an Approach for Mobile Apps",
+    "author": "TechSolutions Editorial",
+    "date": "2026-12-23",
+    "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+    "imageAlt": "A smartphone displaying mobile apps",
+    "introduction": "A mobile app should fit the way people use their phones throughout the day. The right development approach depends on the features, budget and devices your audience actually needs to support.",
+    "sections": [
+      {
+        "heading": "Compare development options",
+        "paragraphs": [
+          "Native apps use platform-specific tools and can take advantage of device features as soon as they become available. They may require separate development and maintenance work for iOS and Android.",
+          "Cross-platform frameworks can share much of the interface and business logic. Check whether the framework supports the device integrations you need, and budget time to test on both platforms."
+        ]
+      },
+      {
+        "heading": "Design for real conditions",
+        "paragraphs": [
+          "People may use an app with one hand, limited connectivity or a screen reader. Use comfortably sized controls, descriptive labels and layouts that accommodate larger text.",
+          "Prototype the most important journey and test it on representative devices. Show clear loading and error states, and decide which tasks should remain available when the connection drops."
+        ]
+      }
+    ],
+    "summary": "Choose a development approach by matching platform capabilities and maintenance costs to the app's actual requirements.",
+    "conclusion": "A small prototype on real devices can reveal constraints before the team commits to a full implementation."
+  },
+  {
+    "id": "cloud-solutions",
+    "title": "Planning a Practical Cloud Migration",
+    "author": "TechSolutions Editorial",
+    "date": "2026-12-23",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    "imageAlt": "Earth at night with connected regions",
+    "introduction": "Moving an application to the cloud is easier when a team understands its dependencies first. A phased plan can help manage costs and reduce disruption for existing users during the transition.",
+    "sections": [
+      {
+        "heading": "Map the application",
+        "paragraphs": [
+          "List the application components, data stores and external services. Record which components communicate and how much traffic they handle. This inventory helps identify services that must move together.",
+          "Estimate current resource use and set a budget for the first stage. Include data transfer, storage and operational time when comparing options."
+        ]
+      },
+      {
+        "heading": "Move in stages",
+        "paragraphs": [
+          "Choose a small workload for a pilot migration. Define how to check that it works, who will monitor it and how the team can return to the previous setup if needed.",
+          "After the pilot, compare response times and costs with the original baseline. Use those findings to adjust the plan before moving more services."
+        ]
+      }
+    ],
+    "summary": "An inventory, a cost baseline and a measured pilot make a cloud migration easier to plan and evaluate.",
+    "conclusion": "Start with a workload whose dependencies are understood, then use the pilot results to decide when to move the next one."
+  }
+]
