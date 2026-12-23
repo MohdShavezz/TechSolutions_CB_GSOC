@@ -19,58 +19,35 @@ body {
     padding: 0 20px;
 }
 
-/* Header & Navigation - Bug 1: Navigation not collapsing properly on mobile */
+/* Header & Navigation */
 header {
     background-color: #2c3e50;
     color: white;
     padding: 15px 0;
-    position: sticky;
+
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
+    width: 100%;
+
+    z-index: 1000;
+
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    transform: translateY(0);
+    transition: transform 0.35s ease-in-out;
+
+    will-change: transform;
 }
 
-.header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* Navbar hidden when scrolling up */
+header.navbar-hidden {
+    transform: translateY(-100%);
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: 700;
-    color: #3498db;
-}
-
-.logo span {
-    color: #e74c3c;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-}
-
-nav ul li {
-    margin-left: 30px;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 18px;
-    transition: color 0.3s;
-}
-
-nav ul li a:hover {
-    color: #3498db;
-}
-
-.menu-toggle {
-    display: none;
-    font-size: 24px;
-    cursor: pointer;
+/* Navbar visible when scrolling down */
+header.navbar-visible {
+    transform: translateY(0);
 }
 
 /* Hero Section */
@@ -395,4 +372,26 @@ footer {
 
 .dark-mode footer {
     background-color: #0f3460;
+}
+/* Prevent content from going underneath fixed navbar */
+body {
+    padding-top: 75px;
+}
+
+/* Mobile navbar positioning */
+@media (max-width: 768px) {
+    nav ul {
+        top: 100%;
+    }
+
+    body {
+        padding-top: 70px;
+    }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    header {
+        transition: none;
+    }
 }
