@@ -85,3 +85,24 @@ window.addEventListener('scroll', () => {
 
     lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
 }, { passive: true });
+
+// Animate feature cards smoothly when they scroll into view
+const featureCards = document.querySelectorAll('.feature-card');
+
+if (featureCards.length > 0 && 'IntersectionObserver' in window) {
+    featureCards.forEach(card => card.classList.add('scroll-hidden'));
+
+    const featureObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('scroll-hidden');
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    featureCards.forEach(card => featureObserver.observe(card));
+}

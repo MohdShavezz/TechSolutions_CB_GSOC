@@ -155,6 +155,58 @@ nav ul li a:hover {
     transform: translateY(-10px);
 }
 
+/* Scroll-in animation for Feature Cards */
+.feature-card.scroll-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.feature-card.in-view {
+    animation: featureCardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.feature-card:nth-child(2).in-view {
+    animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(3).in-view {
+    animation-delay: 0.2s;
+}
+
+@keyframes featureCardReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) rotate(0deg);
+    }
+    55% {
+        opacity: 1;
+        transform: translateY(-6px) rotate(-0.8deg);
+    }
+    75% {
+        opacity: 1;
+        transform: translateY(2px) rotate(0.6deg);
+    }
+    90% {
+        opacity: 1;
+        transform: translateY(-1px) rotate(-0.3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-card.scroll-hidden {
+        opacity: 1;
+        transform: none;
+    }
+
+    .feature-card.in-view {
+        animation: none;
+    }
+}
+
 .feature-icon {
     font-size: 40px;
     color: #3498db;
