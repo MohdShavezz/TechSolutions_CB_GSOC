@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs | TechSolutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Tech<span>Solutions</span></div>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <nav aria-label="Main navigation">
+                <ul id="navMenu">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><button class="theme-toggle" id="themeToggle">Dark Mode</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="blog-main">
+        <div class="container">
+            <div id="blogListing">
+                <p class="blog-eyebrow">TechSolutions Journal</p>
+                <h1>Blogs</h1>
+                <p class="blog-intro">Explore practical guides on web development, mobile apps and cloud solutions.</p>
+                <div id="blogList" class="blog-grid" aria-live="polite"></div>
+            </div>
+            <div id="blogDetail" hidden>
+                <a class="blog-back" href="blog.html">&larr; All blogs</a>
+                <article id="blogPost" class="blog-post" aria-live="polite"></article>
+            </div>
+            <noscript>Enable JavaScript to view the blog posts.</noscript>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <a class="blog-back" href="index.html">Back to home</a>
+            <div class="copyright"><p>&copy; 2023 TechSolutions. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
