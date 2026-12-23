@@ -67,3 +67,21 @@ if (copyrightElement) {
     const updatedText = currentText.replace('2023', currentYear.toString());
     copyrightElement.innerHTML = updatedText;
 }
+
+// Hide navbar on scroll down, show on scroll up
+const header = document.querySelector('header');
+let lastScrollY = window.scrollY;
+
+window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY <= 0) {
+        header.classList.remove('header-hidden');
+    } else if (currentScrollY > lastScrollY && currentScrollY > header.offsetHeight) {
+        header.classList.add('header-hidden');
+    } else if (currentScrollY < lastScrollY) {
+        header.classList.remove('header-hidden');
+    }
+
+    lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
+}, { passive: true });
